@@ -31,6 +31,7 @@
   ],
   "knowsAbout": ["AWS", "Terraform", "Kubernetes", "Amazon EKS", "Docker", "GitHub Actions", "Ansible", "Jenkins", "Python", "Bash", "Linux"]
 }
+  window.addEventListener("beforeprint",()=>document.querySelectorAll("details.d").forEach(d=>d.open=true));
 </script>
 <style>
   /*
@@ -189,6 +190,22 @@
     section{padding:48px 0}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+  /* calm layout: headlines first, details on demand */
+  section{padding:40px 0}
+  details.d{margin-top:10px}
+  details.d>summary{cursor:pointer;list-style:none;font:.8rem var(--mono);color:var(--accent2);display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+  details.d>summary::-webkit-details-marker{display:none}
+  details.d>summary::before{content:"+";display:inline-block;width:14px;text-align:center;color:var(--accent)}
+  details.d[open]>summary::before{content:"\2212"}
+  details.d>summary:hover{text-decoration:underline}
+  details.d>*:not(summary){margin-top:10px}
+  details.big>summary{font-size:.95rem;padding:10px 0}
+  .case{display:block}
+  .case-intro{max-width:760px}
+  .principles h3{margin-bottom:0}
+  .job h3{margin-bottom:2px}
+  .tl-line{color:var(--muted);font-size:.94rem}
 </style>
 </head>
 <body>
@@ -219,9 +236,7 @@
             <div class="prompt"><span class="p">max@lab:~$</span> whoami</div>
             <h1>Maxim Shefter</h1>
             <div class="role">DevOps &amp; Cloud Engineer</div>
-            <p class="lead"><b>10+ years keeping production running</b> — now building infrastructure as code.
-              I work with AWS, Terraform, Kubernetes and CI/CD, and I learn the honest way:
-              deploy real environments, break them, debug them, write it up, tear them down.</p>
+            <p class="lead"><b>10+ years keeping production running</b> — incl. ~100 self-service kiosks end to end at Balamuth. Now building infrastructure as code.</p>
           </div>
           <div class="avatar"><img src="photo.jpg" alt="Portrait of Maxim Shefter" width="168" height="168" onerror="this.remove()"><span>MS</span></div>
         </div>
@@ -252,10 +267,10 @@
       <div class="case-intro">
         <h3>Eight faults, one broken EKS ingress — found and fixed live</h3>
         <p>A store app behind the AWS Load Balancer Controller, with Ingress, Service and Deployment manifests broken on purpose. No ALB, 503s, failing HTTPS.</p>
-        <p>I deployed it as-is on a real EKS cluster and worked from symptoms to root causes using only <code>kubectl</code>, AWS APIs and controller logs.</p>
-        <div class="tags"><span class="tag">EKS</span><span class="tag">ALB Controller</span><span class="tag">ACM</span><span class="tag b">eksctl</span><span class="tag b">kubectl</span></div>
+                <div class="tags"><span class="tag">EKS</span><span class="tag">ALB Controller</span><span class="tag">ACM</span><span class="tag b">eksctl</span><span class="tag b">kubectl</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise" target="_blank" rel="noopener">→ full write-up and manifests on GitHub</a>
       </div>
+      <details class="d big"><summary>Walk through the 4 steps</summary>
       <ol class="steps">
         <li style="--c:var(--bad)"><div class="k">symptom</div><h4>Cluster up, nodes missing</h4>
           <p>The node group sat at 0/2 instances with no obvious error. <code>aws autoscaling describe-scaling-activities</code> showed the account only allowed Free Tier instance types, so <code>t3.medium</code> failed silently. Switched to <code>t3.small</code>.</p></li>
@@ -266,6 +281,7 @@
         <li><div class="k">result</div><h4>All 8 fixed, verified, torn down</h4>
           <p>HTTP→HTTPS redirect and TLS handshake verified with a certificate imported into ACM. Wrote an incident report with safeguards, then deleted every resource to keep cost at zero.</p></li>
       </ol>
+      </details>
     </div>
   </div>
 </section>
@@ -277,42 +293,48 @@
     <div class="grid">
       <div class="card">
         <h3>Kubernetes &amp; Helm</h3>
-        <p>Helm chart for a web app — Deployment, Service, ConfigMap, Ingress, HPA, probes and security context — with dev/prod values. CI runs <code>helm lint</code>, installs on a kind cluster, upgrades and rolls back.</p>
+        <p class="tl-line">Helm chart with CI on a kind cluster</p>
+        <details class="d"><summary>details</summary><p>Helm chart for a web app — Deployment, Service, ConfigMap, Ingress, HPA, probes and security context — with dev/prod values. CI runs <code>helm lint</code>, installs on a kind cluster, upgrades and rolls back.</p></details>
         <div class="foot"><div class="tags"><span class="tag">Helm</span><span class="tag">Kubernetes</span><span class="tag b">kind</span><span class="tag b">CI</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/helm-kubernetes-demo" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>EKS ALB Canary Deployment</h3>
-        <p>Weighted traffic splitting between two app versions with ALB Ingress, on a cluster defined declaratively with an eksctl config checked into git.</p>
+        <p class="tl-line">Weighted traffic splitting with ALB Ingress</p>
+        <details class="d"><summary>details</summary><p>Weighted traffic splitting between two app versions with ALB Ingress, on a cluster defined declaratively with an eksctl config checked into git.</p></details>
         <div class="foot"><div class="tags"><span class="tag">EKS</span><span class="tag">ALB Ingress</span><span class="tag b">canary</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/eks-alb-canary-exercise" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>Terraform: EC2 module + ALB / ASG</h3>
-        <p>A reusable EC2 module and an Application Load Balancer with an Auto Scaling Group, built as composable Terraform.</p>
+        <p class="tl-line">Reusable EC2 module, load balancer, auto scaling</p>
+        <details class="d"><summary>details</summary><p>A reusable EC2 module and an Application Load Balancer with an Auto Scaling Group, built as composable Terraform.</p></details>
         <div class="foot"><div class="tags"><span class="tag">Terraform</span><span class="tag">ALB</span><span class="tag b">Auto Scaling</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/terraform-module-ec2" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>Flask + MySQL CI/CD to EC2</h3>
-        <p>On every push, GitHub Actions builds a Docker image, pushes it to Docker Hub and deploys to EC2 with Ansible and docker-compose. Solved instance replacement and database-init bugs along the way.</p>
+        <p class="tl-line">GitHub Actions, Docker and Ansible to EC2</p>
+        <details class="d"><summary>details</summary><p>On every push, GitHub Actions builds a Docker image, pushes it to Docker Hub and deploys to EC2 with Ansible and docker-compose. Solved instance replacement and database-init bugs along the way.</p></details>
         <div class="foot"><div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Ansible</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/flask-mysql-docker-app" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>Monitoring Stack</h3>
-        <p>Prometheus and Alertmanager with automated EC2 service discovery and alerts delivered to Discord.</p>
+        <p class="tl-line">Prometheus and Alertmanager alerts to Discord</p>
+        <details class="d"><summary>details</summary><p>Prometheus and Alertmanager with automated EC2 service discovery and alerts delivered to Discord.</p></details>
         <div class="foot"><div class="tags"><span class="tag">Prometheus</span><span class="tag">Alertmanager</span><span class="tag b">Node Exporter</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/aws-ec2-prometheus-monitoring" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>This website</h3>
-        <p>Static HTML served by GitHub Pages on my own domain, with HTTPS enforced and DNS at Namecheap. It first ran on AWS (S3 + CloudFront + Route 53, all Terraform, deployed from GitHub Actions over OIDC) and I moved it when the AWS free period ended — the running cost is now zero.</p>
+        <p class="tl-line">GitHub Pages on my own domain, HTTPS</p>
+        <details class="d"><summary>details</summary><p>Static HTML served by GitHub Pages on my own domain, with HTTPS enforced and DNS at Namecheap. It first ran on AWS (S3 + CloudFront + Route 53, all Terraform, deployed from GitHub Actions over OIDC) and I moved it when the AWS free period ended — the running cost is now zero.</p></details>
         <div class="foot"><div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Custom domain</span><span class="tag">HTTPS</span><span class="tag b">Terraform (before)</span></div>
         <a class="more" href="#pipeline">→ how it's deployed</a></div>
       </div>
     </div>
-    <h3 class="minor">More labs</h3>
+    <details class="d big"><summary>More labs (10)</summary>
     <ul class="labs">
       <li><a href="https://github.com/maxyana84-lab/flask-react-app" target="_blank" rel="noopener">Jenkins + Ansible pipeline</a><span>Parameterized Jenkinsfile: checkout, build, push, Ansible deploy · Flask + React behind Nginx</span></li>
       <li><a href="https://github.com/maxyana84-lab/aws-vpc-peering-lab" target="_blank" rel="noopener">AWS networking lab</a><span>Two-tier VPC, public/private subnets, bastion host, VPC peering</span></li>
@@ -325,6 +347,7 @@
       <li><a href="https://github.com/maxyana84-lab/job-bot" target="_blank" rel="noopener">job-bot</a><span>Telegram bot that sends a daily digest of DevOps / SRE job listings in Israel</span></li>
       <li><a href="https://github.com/maxyana84-lab/flask-discord-bot" target="_blank" rel="noopener">flask-discord-bot</a><span>Discord bot with a Flask backend for task automation and status monitoring</span></li>
     </ul>
+    </details>
     <a class="more" href="https://github.com/maxyana84-lab?tab=repositories" target="_blank" rel="noopener">→ browse all 26 repositories on GitHub</a>
   </div>
 </section>
@@ -332,12 +355,11 @@
 <section id="principles">
   <div class="wrap">
     <h2>how I work</h2>
-    <p class="sub">Habits from years in production operations, now applied to cloud infrastructure.</p>
     <div class="principles">
-      <div><h3>Everything as code</h3><p>Clusters, networks and pipelines live in git. If it can't be rebuilt from the repo, it isn't done.</p></div>
-      <div><h3>Debug from symptoms</h3><p>Logs, events and APIs first, guesses last. Every fix gets a root cause, not just a restart.</p></div>
-      <div><h3>Least privilege</h3><p>Short-lived credentials and narrow IAM roles. CI gets exactly the permissions it needs, nothing more.</p></div>
-      <div><h3>Pay only for what runs</h3><p>Lab environments are torn down when the work is done. Cost is part of the design.</p></div>
+      <div><details class="d"><summary><h3 style="display:inline">Everything as code</h3></summary><p>Clusters, networks and pipelines live in git. If it can't be rebuilt from the repo, it isn't done.</p></details></div>
+      <div><details class="d"><summary><h3 style="display:inline">Debug from symptoms</h3></summary><p>Logs, events and APIs first, guesses last. Every fix gets a root cause, not just a restart.</p></details></div>
+      <div><details class="d"><summary><h3 style="display:inline">Least privilege</h3></summary><p>Short-lived credentials and narrow IAM roles. CI gets exactly the permissions it needs, nothing more.</p></details></div>
+      <div><details class="d"><summary><h3 style="display:inline">Pay only for what runs</h3></summary><p>Lab environments are torn down when the work is done. Cost is part of the design.</p></details></div>
     </div>
   </div>
 </section>
@@ -345,6 +367,8 @@
 <section id="stack">
   <div class="wrap">
     <h2>stack</h2>
+    <p class="tl-line">AWS · Terraform · Kubernetes · Docker · GitHub Actions · Prometheus · Python · Linux</p>
+    <details class="d big"><summary>Full stack by category</summary>
     <div class="stack">
       <div><b>cloud (AWS)</b>VPC, EC2, EKS, ALB, Auto Scaling, RDS, S3, EFS, EBS, IAM, CloudFront, Route 53, ACM</div>
       <div><b>infrastructure as code</b>Terraform (modules), eksctl, Ansible, AWS CLI</div>
@@ -355,6 +379,7 @@
       <div><b>systems &amp; networking</b>Linux (Ubuntu, RHEL, CentOS), Windows Server, Nginx, TCP/IP, DNS, TLS</div>
       <div><b>databases &amp; storage</b>PostgreSQL, MySQL, SQL Server, IBM XIV / Storwize</div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -364,18 +389,18 @@
     <div class="timeline">
       <div class="job">
         <div class="when">2018 — present</div>
-        <h3>Technical Support &amp; Project Manager · Balamut Ltd</h3>
-        <p>Resolve 15–20 ServiceNow tickets a day within SLA for critical customer hardware (ATMs, check scanners), working with developers on recurring issues. Owned end to end a fleet of ~100 self-service gift-card kiosks deployed nationwide at Shufersal, Be Pharm, Elbit and Rafael: rolled out content and configuration changes directly in SQL Server and investigated discrepancies in the automated daily sales feed (SFTP), fixing the data or escalating to developers.</p>
+        <h3>Technical Support &amp; Project Manager · H. Balamuth Ltd</h3>
+        <details class="d"><summary>details</summary><p>Resolve 15–20 ServiceNow tickets a day within SLA for critical customer hardware (ATMs, check scanners), working with developers on recurring issues. Owned end to end a fleet of ~100 self-service gift-card kiosks deployed nationwide at Shufersal, Be Pharm, Elbit and Rafael: rolled out content and configuration changes directly in SQL Server and investigated discrepancies in the automated daily sales feed (SFTP), fixing the data or escalating to developers.</p></details>
       </div>
       <div class="job">
         <div class="when">2007 — 2017</div>
         <h3>System Integration Team Lead · Tel-Ad Electronics</h3>
-        <p>Led a team of 5 integrators building and testing IBM XIV / Storwize enterprise storage systems. Onboarded and trained new integrators — machines, test plans, mentoring and result reviews. Diagnosed recurring failures through log analysis and escalated to R&amp;D engineering teams in the US.</p>
+        <details class="d"><summary>details</summary><p>Led a team of 5 integrators building and testing IBM XIV / Storwize enterprise storage systems. Onboarded and trained new integrators — machines, test plans, mentoring and result reviews. Diagnosed recurring failures through log analysis and escalated to R&amp;D engineering teams in the US.</p></details>
       </div>
       <div class="job">
         <div class="when">2005 — 2007</div>
         <h3>Network Manager · Avni Institute &nbsp;·&nbsp; Technical Support · HOT</h3>
-        <p>Administered hybrid server farms and Active Directory; before that, ISP connectivity and network troubleshooting.</p>
+        <details class="d"><summary>details</summary><p>Administered hybrid server farms and Active Directory; before that, ISP connectivity and network troubleshooting.</p></details>
       </div>
     </div>
     <div class="extras">
@@ -389,6 +414,7 @@
   <div class="wrap">
     <h2>how this site is deployed</h2>
     <p class="sub">Every change is a git push — no manual uploads, no servers to patch.</p>
+<details class="d big"><summary>git push → GitHub Pages → custom domain · show diagram</summary>
 <div class="how"><span class="k">git push</span> main
   └─ <span class="v">GitHub Pages</span>  (builds and publishes from the main branch)
        └─ custom domain via the CNAME file, HTTPS enforced
@@ -396,6 +422,7 @@
 <span class="k">visitor</span> → <span class="v">DNS</span> (Namecheap: 4 A records + www CNAME) → <span class="v">GitHub Pages</span> (TLS certificate, HTTP→HTTPS)
 
 <span class="k">hosting</span>: free · <span class="k">before</span>: S3 + CloudFront + Route 53 via Terraform, moved when the AWS free period ended</div>
+</details>
   </div>
 </section>
 
