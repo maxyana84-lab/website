@@ -497,5 +497,16 @@
   document.querySelectorAll("main section").forEach(s => io.observe(s));
 }
 </script>
+<script>
+// Visit notification: sends the referrer and the ?ref= tag to the Cloudflare Worker
+(function () {
+  try {
+    var from = "";
+    try { from = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+    var ref = new URLSearchParams(location.search).get("ref") || "";
+    navigator.sendBeacon("https://purple-sound-80e5.maxyana84.workers.dev/", JSON.stringify({ ref: ref, from: from }));
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
