@@ -229,7 +229,7 @@
           <a class="btn primary" href="#case">Read the case study</a>
           <a class="btn" href="https://github.com/maxyana84-lab" target="_blank" rel="noopener">GitHub</a>
           <a class="btn" href="https://www.linkedin.com/in/maxim-shefter-5805ba55/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" id="cv" href="mailto:__CONTACT_EMAIL__?subject=CV%20request%20%E2%80%94%20Maxim%20Shefter">Request CV</a>
+          <a class="btn" id="cv" href="mailto:maxyana84@gmail.com?subject=CV%20request%20%E2%80%94%20Maxim%20Shefter">Request CV</a>
         </div>
         <div class="prompt typed" aria-hidden="true"><span class="p">max@lab:~$</span> <span id="cmd"></span><span class="cursor"></span></div>
       </div>
@@ -307,8 +307,8 @@
       </div>
       <div class="card">
         <h3>This website</h3>
-        <p>S3 + CloudFront with HTTPS via ACM and DNS in Route 53. All Terraform, deployed by GitHub Actions over OIDC — no stored AWS keys. The footer shows the commit that's live.</p>
-        <div class="foot"><div class="tags"><span class="tag">Terraform</span><span class="tag">CloudFront</span><span class="tag">Route 53</span><span class="tag b">OIDC</span></div>
+        <p>Static HTML served by GitHub Pages on my own domain, with HTTPS enforced and DNS at Namecheap. It first ran on AWS (S3 + CloudFront + Route 53, all Terraform, deployed from GitHub Actions over OIDC) and I moved it when the AWS free period ended — the running cost is now zero.</p>
+        <div class="foot"><div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Custom domain</span><span class="tag">HTTPS</span><span class="tag b">Terraform (before)</span></div>
         <a class="more" href="#pipeline">→ how it's deployed</a></div>
       </div>
     </div>
@@ -388,18 +388,14 @@
 <section id="pipeline">
   <div class="wrap">
     <h2>how this site is deployed</h2>
-    <p class="sub">Every change goes through a pipeline — no manual uploads, no stored cloud keys.</p>
+    <p class="sub">Every change is a git push — no manual uploads, no servers to patch.</p>
 <div class="how"><span class="k">git push</span> main
-  └─ <span class="v">GitHub Actions</span>  (OIDC → short-lived IAM role, no secrets)
-       ├─ stamp commit SHA into the page
-       ├─ aws s3 sync site/ → <span class="v">S3</span> (private, Origin Access Control)
-       ├─ cloudfront create-invalidation
-       └─ smoke test: curl https://maxshefter-lab.online
+  └─ <span class="v">GitHub Pages</span>  (builds and publishes from the main branch)
+       └─ custom domain via the CNAME file, HTTPS enforced
 
-<span class="k">visitor</span> → <span class="v">Route 53</span> → <span class="v">CloudFront</span> (TLS via ACM, HTTP/3, security headers)
-                           └─ <span class="v">S3</span> origin
+<span class="k">visitor</span> → <span class="v">DNS</span> (Namecheap: 4 A records + www CNAME) → <span class="v">GitHub Pages</span> (TLS certificate, HTTP→HTTPS)
 
-<span class="k">infrastructure</span>: 100% Terraform · ~$0.50/month</div>
+<span class="k">hosting</span>: free · <span class="k">before</span>: S3 + CloudFront + Route 53 via Terraform, moved when the AWS free period ended</div>
   </div>
 </section>
 
@@ -411,12 +407,12 @@
         <h3>Hiring for DevOps or Cloud in Israel?</h3>
         <p>I'd be glad to talk — and happy to send a CV tailored to the role. Email or LinkedIn reach me fastest.</p>
         <div class="cta">
-          <a class="btn primary" id="mail" href="mailto:__CONTACT_EMAIL__">Email me</a>
+          <a class="btn primary" id="mail" href="mailto:maxyana84@gmail.com">Email me</a>
           <a class="btn" href="https://www.linkedin.com/in/maxim-shefter-5805ba55/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://github.com/maxyana84-lab" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <button class="copy" type="button" id="copy" data-email="__CONTACT_EMAIL__" aria-label="Copy email address">__CONTACT_EMAIL__ ⧉</button>
+      <button class="copy" type="button" id="copy" data-email="maxyana84@gmail.com" aria-label="Copy email address">maxyana84@gmail.com ⧉</button>
     </div>
   </div>
 </section>
@@ -426,7 +422,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="y">2026</span> Maxim Shefter</span>
-    <span id="build">build <a id="sha" href="https://github.com/maxyana84-lab/maxshefter-lab-site">__BUILD_SHA__</a> · <span id="btime">__BUILD_TIME__</span> · CloudFront + Terraform</span>
+    <span id="build">hosted on GitHub Pages</span>
   </div>
 </footer>
 
@@ -434,15 +430,7 @@
 {
   document.getElementById("y").textContent = new Date().getFullYear();
 
-  // Build stamp: CI replaces the placeholders
-  const sha = document.getElementById("sha");
-  if (sha.textContent.startsWith("__")) {
-    document.getElementById("build").textContent = "build local · CloudFront + Terraform";
-  } else {
-    sha.href += "/commit/" + sha.textContent;
-  }
-
-  // Email: CI fills it from the CONTACT_EMAIL repo variable; hide email UI if unset
+  // Email: hide email UI if the address is unset
   const copy = document.getElementById("copy");
   const email = copy.dataset.email;
   if (email.startsWith("__")) {
