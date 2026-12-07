@@ -31,8 +31,8 @@
   ],
   "knowsAbout": ["AWS", "Terraform", "Kubernetes", "Amazon EKS", "Docker", "GitHub Actions", "Ansible", "Jenkins", "Python", "Bash", "Linux"]
 }
-  window.addEventListener("beforeprint",()=>document.querySelectorAll("details.d").forEach(d=>d.open=true));
 </script>
+<script>window.addEventListener("beforeprint",()=>document.querySelectorAll("details.d").forEach(d=>d.open=true));</script>
 <style>
   /*
     VOICE   calm, technical, confident: an engineer's working console, not a marketing page
@@ -72,7 +72,8 @@
   nav ul{display:flex;gap:4px;list-style:none;font-size:.92rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
   nav ul::-webkit-scrollbar{display:none}
   nav ul li{flex:none}
-  nav ul a{display:block;color:var(--muted);padding:8px 10px;border-radius:6px;white-space:nowrap}
+  nav ul a{display:flex;align-items:center;min-height:40px;color:var(--muted);padding:8px 10px;border-radius:6px;white-space:nowrap}
+  nav ul a.nav-cta{color:var(--accent);border:1px solid var(--tag-line);margin-left:6px}
   nav ul a:hover,nav ul a.on{color:var(--text);background:var(--panel);text-decoration:none}
 
   header{padding:64px 0 56px}
@@ -120,6 +121,13 @@
   .card h3{font-size:1.04rem;margin-bottom:6px}
   .card p{color:var(--muted);font-size:.94rem}
   .card .foot{margin-top:auto;padding-top:14px}
+  .card.featured{grid-column:1/-1;border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+    background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,var(--panel)),var(--panel) 60%)}
+  .card.featured h3{font-size:1.25rem}
+  .card.featured .tl-line{font-size:1rem}
+  .num{color:var(--accent);font:700 1.15em var(--mono)}
+  .badge-live{display:inline-flex;align-items:center;gap:8px;font:.75rem var(--mono);color:var(--accent);margin-bottom:10px}
+  .badge-live i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
   .tag{font:.74rem var(--mono);padding:3px 8px;border-radius:4px;background:var(--tag-bg);color:var(--accent);border:1px solid var(--tag-line)}
   .tag.b{background:var(--tag2-bg);color:var(--accent2);border-color:var(--tag2-line)}
@@ -161,7 +169,7 @@
   .job h3{font-size:1.04rem}
   .job p{color:var(--muted);font-size:.94rem;max-width:700px}
 
-  .how{font:.86rem var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;overflow-x:auto;white-space:pre;color:var(--muted)}
+  .how{max-width:100%;font:.86rem var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;overflow-x:auto;white-space:pre;color:var(--muted)}
   .how .k{color:var(--accent)} .how .v{color:var(--accent2)}
 
   .contact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
@@ -180,8 +188,16 @@
   }
   @media (max-width:640px){
     .labs li{grid-template-columns:1fr;gap:2px}
-    nav .wrap{flex-wrap:wrap;gap:0;padding-top:8px}
-    nav ul{margin-left:-10px;width:calc(100% + 20px);padding-bottom:6px}
+    nav .wrap{flex-wrap:wrap;gap:0;padding-top:6px}
+    nav ul{margin:0 -20px;width:calc(100% + 40px);padding:0 14px 6px;
+}
+    nav ul a{min-height:44px;padding:8px}
+    nav ul li:last-child{position:sticky;right:0;margin-left:auto;padding-left:14px;
+      background:linear-gradient(90deg,transparent,var(--bg) 12px)}
+    nav ul a.nav-cta{margin-left:0}
+    details.d>summary{min-height:44px}
+    .labs a{display:inline-flex;align-items:center;min-height:44px}
+    .more{display:inline-flex;align-items:center;min-height:44px}
     header{padding:28px 0 40px}
     .term-body{padding:20px 16px}
     .hero{grid-template-columns:1fr;gap:18px}
@@ -203,7 +219,7 @@
   details.big>summary{font-size:.95rem;padding:10px 0}
   .case{display:block}
   .case-intro{max-width:760px}
-  .principles h3{margin-bottom:0}
+  .principles h3{margin-bottom:6px}
   .job h3{margin-bottom:2px}
   .tl-line{color:var(--muted);font-size:.94rem}
 </style>
@@ -215,12 +231,11 @@
   <div class="wrap">
     <div class="logo">maxshefter<span>-lab</span></div>
     <ul>
-      <li><a href="#experience">experience</a><a href="#case">case study</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#case">case study</a></li>
       <li><a href="#projects">projects</a></li>
       <li><a href="#principles">how I work</a></li>
-      <li><a href="#stack">stack</a></li>
-      <li></li>
-      <li><a href="#contact">contact</a></li>
+      <li><a href="#contact" class="nav-cta">contact</a></li>
     </ul>
   </div>
 </nav>
@@ -252,7 +267,7 @@
         <div><b>10+ yrs</b><span>production &amp; IT operations</span></div>
         <div><b>AWS</b><span>VPC, EC2, EKS, RDS, ALB, S3</span></div>
         <div><b>100% IaC</b><span>Terraform, eksctl, Ansible</span></div>
-        <div><b>26 repos</b><span>public labs &amp; projects on GitHub</span></div>
+        <div><b>30 repos</b><span>public labs &amp; projects on GitHub</span></div>
       </div>
     </div>
   </div>
@@ -267,11 +282,13 @@
       <div class="job">
         <div class="when">2018 — present</div>
         <h3>Technical Support &amp; Project Manager · H. Balamuth Ltd</h3>
+        <p class="tl-line">Owned a fleet of ~100 self-service kiosks nationwide end to end; 15–20 SLA tickets a day.</p>
         <details class="d"><summary>details</summary><p>Resolve 15–20 ServiceNow tickets a day within SLA for critical customer hardware (ATMs, check scanners), working with developers on recurring issues. Owned end to end a fleet of ~100 self-service gift-card kiosks deployed nationwide at Shufersal, Be Pharm, Elbit and Rafael: rolled out content and configuration changes directly in SQL Server and investigated discrepancies in the automated daily sales feed (SFTP), fixing the data or escalating to developers.</p></details>
       </div>
       <div class="job">
         <div class="when">2007 — 2017</div>
         <h3>System Integration Team Lead · Tel-Ad Electronics</h3>
+        <p class="tl-line">Led 5 integrators building and testing IBM XIV / Storwize enterprise storage.</p>
         <details class="d"><summary>details</summary><p>Led a team of 5 integrators building and testing IBM XIV / Storwize enterprise storage systems. Onboarded and trained new integrators — machines, test plans, mentoring and result reviews. Diagnosed recurring failures through log analysis and escalated to R&amp;D engineering teams in the US.</p></details>
       </div>
       <div class="job">
@@ -292,8 +309,9 @@
     <h2>case study</h2>
     <div class="case">
       <div class="case-intro">
-        <h3>Eight faults, one broken EKS ingress — found and fixed live</h3>
+        <h3>Eight faults, one broken EKS ingress: found and fixed live</h3>
         <p>A store app behind the AWS Load Balancer Controller, with Ingress, Service and Deployment manifests broken on purpose. No ALB, 503s, failing HTTPS.</p>
+        <p><b style="color:var(--text)">Result:</b> all 8 faults found from logs, events and APIs, HTTPS verified end to end, every resource torn down to keep cost at zero.</p>
                 <div class="tags"><span class="tag">EKS</span><span class="tag">ALB Controller</span><span class="tag">ACM</span><span class="tag b">eksctl</span><span class="tag b">kubectl</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise" target="_blank" rel="noopener">→ full write-up and manifests on GitHub</a>
       </div>
@@ -318,12 +336,13 @@
     <h2>projects</h2>
     <p class="sub">Public repos with working code, real infrastructure and READMEs that explain the decisions.</p>
     <div class="grid">
-      <div class="card">
-        <h3>Kubernetes &amp; Helm</h3>
-        <p class="tl-line">Helm chart with CI on a kind cluster</p>
-        <details class="d"><summary>details</summary><p>Helm chart for a web app — Deployment, Service, ConfigMap, Ingress, HPA, probes and security context — with dev/prod values. CI runs <code>helm lint</code>, installs on a kind cluster, upgrades and rolls back.</p></details>
-        <div class="foot"><div class="tags"><span class="tag">Helm</span><span class="tag">Kubernetes</span><span class="tag b">kind</span><span class="tag b">CI</span></div>
-        <a class="more" href="https://github.com/maxyana84-lab/helm-kubernetes-demo" target="_blank" rel="noopener">→ repo</a></div>
+      <div class="card featured">
+        <div class="badge-live"><i></i>live-tested in CI</div>
+        <h3>Zero-downtime blue-green &amp; canary on Kubernetes</h3>
+        <p class="tl-line"><b class="num">0</b> failed requests out of <b class="num">2,389</b>, recorded during real releases, a rollback and a 0→100% canary on a kind cluster.</p>
+        <details class="d"><summary>how it's proven</summary><p>Every push spins up a kind cluster in GitHub Actions, runs install → failed release → release → rollback while a recorder hits the app every 50 ms, then shifts canary weight 0/10/50/100%. Helm hooks run smoke tests and drain traffic before cutover; Prometheus alert rules are unit-tested with promtool. The run publishes its own report.</p></details>
+        <div class="foot"><div class="tags"><span class="tag">Helm</span><span class="tag">Kubernetes</span><span class="tag">NGINX canary</span><span class="tag b">kind</span><span class="tag b">promtool</span></div>
+        <a class="more" href="https://maxyana84-lab.github.io/helm-kubernetes-demo/" target="_blank" rel="noopener">→ live report</a> &nbsp; <a class="more" href="https://github.com/maxyana84-lab/helm-kubernetes-demo" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>EKS ALB Canary Deployment</h3>
@@ -375,7 +394,7 @@
       <li><a href="https://github.com/maxyana84-lab/flask-discord-bot" target="_blank" rel="noopener">flask-discord-bot</a><span>Discord bot with a Flask backend for task automation and status monitoring</span></li>
     </ul>
     </details>
-    <a class="more" href="https://github.com/maxyana84-lab?tab=repositories" target="_blank" rel="noopener">→ browse all 26 repositories on GitHub</a>
+    <a class="more" href="https://github.com/maxyana84-lab?tab=repositories" target="_blank" rel="noopener">→ browse all 30 repositories on GitHub</a>
   </div>
 </section>
 
@@ -383,10 +402,10 @@
   <div class="wrap">
     <h2>how I work</h2>
     <div class="principles">
-      <div><details class="d"><summary><h3 style="display:inline">Everything as code</h3></summary><p>Clusters, networks and pipelines live in git. If it can't be rebuilt from the repo, it isn't done.</p></details></div>
-      <div><details class="d"><summary><h3 style="display:inline">Debug from symptoms</h3></summary><p>Logs, events and APIs first, guesses last. Every fix gets a root cause, not just a restart.</p></details></div>
-      <div><details class="d"><summary><h3 style="display:inline">Least privilege</h3></summary><p>Short-lived credentials and narrow IAM roles. CI gets exactly the permissions it needs, nothing more.</p></details></div>
-      <div><details class="d"><summary><h3 style="display:inline">Pay only for what runs</h3></summary><p>Lab environments are torn down when the work is done. Cost is part of the design.</p></details></div>
+      <div><h3>Everything as code</h3><p>Clusters, networks and pipelines live in git. If it can't be rebuilt from the repo, it isn't done.</p></div>
+      <div><h3>Debug from symptoms</h3><p>Logs, events and APIs first, guesses last. Every fix gets a root cause, not just a restart.</p></div>
+      <div><h3>Least privilege</h3><p>Short-lived credentials and narrow IAM roles. CI gets exactly the permissions it needs, nothing more.</p></div>
+      <div><h3>Pay only for what runs</h3><p>Lab environments are torn down when the work is done. Cost is part of the design.</p></div>
     </div>
   </div>
 </section>
@@ -414,7 +433,7 @@
   <div class="wrap">
     <h2>how this site is deployed</h2>
     <p class="sub">Every change is a git push — no manual uploads, no servers to patch.</p>
-<details class="d big"><summary>git push → GitHub Pages → custom domain · show diagram</summary>
+<details class="d big"><summary>git push → GitHub Pages → custom domain</summary>
 <div class="how"><span class="k">git push</span> main
   └─ <span class="v">GitHub Pages</span>  (builds and publishes from the main branch)
        └─ custom domain via the CNAME file, HTTPS enforced
@@ -473,7 +492,7 @@
   }
 
   // Typed terminal commands
-  const cmds = ["terraform apply", "kubectl get pods -A", "aws eks list-clusters", "git push origin main"];
+  const cmds = ["terraform apply -auto-approve", "helm upgrade web ./chart --atomic", "kubectl get pods -A", "git push origin main"];
   const el = document.getElementById("cmd");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = cmds[0]; }
   else {
